@@ -355,7 +355,7 @@ img {
    -------------------------------------------------------------------------- */
 .servicos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* minmax flexível para caber em telas menores */
     gap: 30px;
 }
 
@@ -392,7 +392,7 @@ img {
    -------------------------------------------------------------------------- */
 .galeria-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Colunas flexíveis */
     gap: 2px; /* Espaçamento mínimo para efeito de grid fechado */
     background-color: var(--color-border); /* Linhas do grid */
     border: 1px solid var(--color-border);
@@ -421,7 +421,7 @@ img {
    -------------------------------------------------------------------------- */
 .depoimentos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adapta a qualquer tela */
     gap: 40px;
 }
 
@@ -617,27 +617,70 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   14. MEDIA QUERIES (RESPONSIVIDADE)
+   14. MEDIA QUERIES (RESPONSIVIDADE COMPLETA)
+   Breakpoints: 1440px+ | 1024px | 768px | 480px | 360px
+   Garante que o site funcione perfeitamente em qualquer tela.
    -------------------------------------------------------------------------- */
 
-/* Telas até 1024px (Tablets em paisagem) */
-@media (max-width: 1024px) {
-    .sobre-grid, .contato-grid {
-        gap: 40px;
+/* === Telas ultra-largas (acima de 1440px - monitores grandes / ultrawide) === */
+@media (min-width: 1441px) {
+    /* Aumenta o container para aproveitar melhor telas grandes */
+    .container {
+        max-width: 1400px;
+    }
+
+    /* Títulos podem ser maiores em telas grandes */
+    .hero-title {
+        font-size: 5.5rem;
+    }
+
+    /* Galeria em 3 colunas fixas para telas grandes */
+    .galeria-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Serviços em 3 colunas fixas */
+    .servicos-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
-/* Telas até 768px (Tablets em retrato e celulares grandes) */
+/* === Telas até 1024px (Tablets em paisagem, laptops pequenos) === */
+@media (max-width: 1024px) {
+    /* Reduz espaçamento entre as colunas */
+    .sobre-grid, .contato-grid {
+        gap: 40px;
+    }
+
+    /* Seções com padding menor para caber melhor */
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    /* Serviços em 2 colunas */
+    .servicos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Galeria em 2 colunas */
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* === Telas até 768px (Tablets em retrato e celulares grandes) === */
 @media (max-width: 768px) {
+    /* --- Menu Mobile --- */
     .mobile-menu-btn {
-        display: flex; /* Exibe o botão hamburguer */
+        display: flex; /* Exibe o botão hambúrguer */
     }
     
     .navbar {
         position: fixed;
         top: 0;
-        right: -100%; /* Esconde fora da tela */
+        right: -100%; /* Esconde fora da tela à direita */
         width: 80%;
+        max-width: 320px; /* Limita a largura máxima do menu */
         height: 100vh;
         background-color: var(--color-bg-primary);
         border-left: 1px solid var(--color-border);
@@ -645,6 +688,7 @@ img {
         align-items: center;
         justify-content: center;
         transition: right 0.4s ease;
+        z-index: 999; /* Fica acima de todo o conteúdo */
     }
     
     .navbar.active {
@@ -654,14 +698,14 @@ img {
     .nav-list {
         flex-direction: column;
         text-align: center;
-        gap: 40px;
+        gap: 35px;
     }
     
     .nav-link {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
     }
     
-    /* Botão Mobile em X quando aberto */
+    /* Animação do botão hambúrguer para "X" quando aberto */
     .mobile-menu-btn.active .bar:nth-child(1) {
         transform: translateY(7px) rotate(45deg);
     }
@@ -672,30 +716,237 @@ img {
         transform: translateY(-7px) rotate(-45deg);
     }
     
+    /* --- Layouts em coluna única --- */
     .sobre-grid, .contato-grid {
-        grid-template-columns: 1fr; /* Muda para uma coluna só */
+        grid-template-columns: 1fr; /* Uma coluna no mobile */
     }
     
     .sobre-image-wrapper {
-        order: -1; /* Força a imagem a aparecer antes do texto no mobile */
+        order: -1; /* Imagem aparece antes do texto no mobile */
     }
-    
-    .contato-map {
-        height: 300px;
-    }
-}
 
-/* Telas muito pequenas (até 360px) */
-@media (max-width: 360px) {
-    .hero-title {
-        font-size: 2.5rem;
+    /* --- Seção padding reduzido --- */
+    .section-padding {
+        padding: 50px 0;
     }
-    
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+
+    /* --- Títulos menores no mobile --- */
     .section-title {
         font-size: 2rem;
     }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+    /* --- Serviços: coluna única no mobile --- */
+    .servicos-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .servico-card {
+        padding: 30px 20px;
+    }
+
+    /* --- Galeria: 2 colunas no tablet, coluna única em celular --- */
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* --- Depoimentos empilhados --- */
+    .depoimentos-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .depoimento-card {
+        padding: 30px;
+    }
     
+    /* --- Mapa menor --- */
+    .contato-map {
+        height: 300px;
+    }
+
+    /* --- Footer em coluna única --- */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    /* --- Botão WhatsApp levemente menor no mobile --- */
+    .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .whatsapp-float svg {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/* === Telas até 480px (Celulares médios - iPhone, Galaxy, etc.) === */
+@media (max-width: 480px) {
+    /* Container com menos padding lateral */
+    .container {
+        width: 92%;
+    }
+
+    /* Hero ajustado para telas pequenas */
+    .hero {
+        padding-top: 70px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        line-height: 1.15;
+    }
+
+    .hero-subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 30px;
+    }
+
+    /* Botões do hero empilhados */
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%; /* Botões ocupam largura total */
+        text-align: center;
+    }
+
+    /* Galeria em coluna única no celular */
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Placeholder de imagem menor */
+    .image-placeholder {
+        aspect-ratio: 3/4;
+    }
+
+    /* Contato - itens com menos espaço */
+    .info-item {
+        gap: 15px;
+    }
+
+    /* Sobre - espaçamento menor */
+    .sobre-grid {
+        gap: 30px;
+    }
+
+    .sobre-content p {
+        font-size: 0.95rem;
+    }
+
+    /* Mapa ainda menor */
+    .contato-map {
+        height: 250px;
+    }
+
+    /* Seção header menor */
+    .section-header {
+        margin-bottom: 30px;
+    }
+
+    .section-desc {
+        font-size: 1rem;
+    }
+
+    /* Logo menor */
+    .logo {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+
+    /* Header mais compacto */
+    .header {
+        padding: 15px 0;
+    }
+
+    .header.scrolled {
+        padding: 12px 0;
+    }
+}
+
+/* === Telas muito pequenas (até 360px - celulares compactos) === */
+@media (max-width: 360px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.7rem;
+        letter-spacing: 1px;
+    }
+    
+    /* Todos os botões em largura total */
     .btn {
-        width: 100%; /* Botões ocupam 100% da largura */
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 0.8rem;
+    }
+
+    /* Serviço cards mais compactos */
+    .servico-card {
+        padding: 25px 15px;
+    }
+
+    .servico-card h3 {
+        font-size: 1rem;
+    }
+
+    .servico-card p {
+        font-size: 0.85rem;
+    }
+
+    /* Depoimentos mais compactos */
+    .depoimento-card {
+        padding: 25px 20px;
+    }
+
+    .quote {
+        font-size: 0.95rem;
+    }
+
+    /* Footer compacto */
+    .footer {
+        padding: 50px 0 15px;
+    }
+
+    /* WhatsApp flutuante ainda mais sutil */
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .whatsapp-float svg {
+        width: 22px;
+        height: 22px;
     }
 }
